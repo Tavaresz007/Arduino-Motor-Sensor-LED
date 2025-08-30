@@ -1,0 +1,23 @@
+/// Motorzinho 180°
+
+
+#include <Servo.h>
+Servo motor;
+// MARROM: GND | VERMELHO: 5v | AMARELO: Porta digital
+void setup() {
+  // put your setup code here, to run once:
+  motor.attach(11);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  for (int i = 0; i <= 180; i++) {
+    motor.write(i);  //motor gira pra posição zero
+    delay(10);
+  }
+  for (int i = 180; i >= 0; i--) {
+    //motor gira pra posição zero
+    motor.write(i);
+    delay(10);
+  }
+}

@@ -1,0 +1,42 @@
+// Motorzinho funziondo com o sensor
+
+#include <Servo.h>
+
+Servo motor;
+int pinLed = 13;        // LED conectado ao pino 13
+int pinSensor = 7;      // Sensor conectado ao pino 7
+
+void setup() {
+  // Configuração do motor e dos pinos
+  motor.attach(12);     // O servo está conectado ao pino 12
+  Serial.begin(9600);   // Comunicação serial para depuração
+  pinMode(pinLed, OUTPUT);   // Pino do LED como saída
+  pinMode(pinSensor, INPUT); // Pino do sensor como entrada
+}
+
+void loop() {
+  int sensorState = digitalRead(pinSensor); // Ler o estado do sensor
+
+  if (sensorState == HIGH) {
+    // Se o sensor estiver em HIGH, desliga o LED e move o motor
+    digitalWrite(pinLed, LOW);
+
+    // Movimento do motor quando o sensor for ativado
+    for (int i = 0; i <= 180; i++) {
+      motor.write(i);  // Mover o servo para a posição i
+      delay(15);        // Espera 15ms para o servo se mover
+    }
+
+    for (int i = 180; i >= 0; i--) {
+      motor.write(i);  // Mover o servo para a posição i
+      delay(15);        // Espera 15ms para o servo se mover
+    }
+  } else {
+    // Se o sensor estiver em LOW, liga o LED e para o motor
+    digitalWrite(pinLed, HIGH);
+    motor.write(90);  // Manter o servo em posição neutra (90 graus)
+  }
+
+  // Um pequeno atraso para evitar leituras rápidas demais
+  delay(100);
+}
